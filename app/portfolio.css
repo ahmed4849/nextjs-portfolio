@@ -280,6 +280,17 @@ h2 em,
   flex-wrap: wrap;
   animation: title-enter 0.85s 0.3s both;
 }
+.cv-button {
+  border: 1px solid #77e6ee45;
+  background: #77e6ee0a;
+  color: var(--accent);
+}
+.cv-button:hover {
+  background: #77e6ee1a;
+  border-color: var(--accent);
+  box-shadow: 0 8px 30px #77e6ee18;
+  transform: translateY(-3px);
+}
 .text-button {
   padding-inline: 17px;
   color: var(--text);
@@ -1409,30 +1420,45 @@ h2 em,
 .certificate-panel .column-label {
   margin-bottom: 13px;
 }
-.certificate-panel > div {
+.certificate-panel > .certificate-item {
   display: flex;
   align-items: start;
   gap: 14px;
   border-bottom: 1px solid #30415a5c;
   padding: 15px 0;
+  transition: border-color 0.2s;
 }
-.certificate-panel > div > span {
+.certificate-panel > .certificate-item > span {
   font-size: 11px;
   font-family: monospace;
   color: #7292ae;
   padding-top: 3px;
 }
-.certificate-panel > div > p {
+.certificate-panel > .certificate-item > p {
   flex: 1;
   font-size: 13px;
   line-height: 1.6;
   color: #b5c4d7;
   margin: 0;
+  transition: color 0.2s;
 }
-.certificate-panel > div > svg {
+.certificate-panel > .certificate-item > svg {
   color: #67819e;
   flex-shrink: 0;
   margin-top: 2px;
+  transition:
+    color 0.2s,
+    transform 0.2s;
+}
+.certificate-panel > .certificate-link:hover {
+  border-bottom-color: #77e6ee55;
+}
+.certificate-panel > .certificate-link:hover > p,
+.certificate-panel > .certificate-link:hover > svg {
+  color: var(--accent);
+}
+.certificate-panel > .certificate-link:hover > svg {
+  transform: translate(2px, -2px);
 }
 .language-note {
   color: #6f859f;

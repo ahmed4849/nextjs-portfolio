@@ -10,6 +10,7 @@ import {
   Braces,
   Check,
   Code2,
+  Download,
   GraduationCap,
   Layers3,
   MapPin,
@@ -171,6 +172,15 @@ export default function Portfolio({
               </a>
             ))}
             <a
+              href={background.resumeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMenuOpen(false)}
+            >
+              Resume
+              <span />
+            </a>
+            <a
               className="nav-cta"
               href="#contact"
               onClick={() => setMenuOpen(false)}
@@ -220,6 +230,13 @@ export default function Portfolio({
             <div className="hero-actions">
               <a className="button primary" href="#work">
                 Explore my work <ArrowUpRight size={19} />
+              </a>
+              <a
+                className="button cv-button"
+                href={background.resumeUrl}
+                download="Muhammad_Ahmad_CV.pdf"
+              >
+                Download CV <Download size={17} />
               </a>
               <a className="button text-button" href="#contact">
                 Let’s talk <ArrowRight size={18} />
@@ -486,13 +503,26 @@ export default function Portfolio({
                 <p className="column-label">
                   <Award size={17} /> CONTINUOUS LEARNING
                 </p>
-                {background.certifications.map((item, index) => (
-                  <div key={item}>
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <p>{item}</p>
-                    <ArrowUpRight size={15} />
-                  </div>
-                ))}
+                {background.certifications.map((item, index) =>
+                  item.url ? (
+                    <a
+                      key={item.title}
+                      className="certificate-item certificate-link"
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{item.title}</p>
+                      <ArrowUpRight size={15} />
+                    </a>
+                  ) : (
+                    <div key={item.title} className="certificate-item">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{item.title}</p>
+                    </div>
+                  ),
+                )}
                 <p className="language-note">
                   I speak {background.languages.replace(",", " &")}.
                 </p>
@@ -550,6 +580,14 @@ export default function Portfolio({
                   )}
                   <a href="tel:+923147809083">
                     Call me
+                    <ArrowUpRight size={16} />
+                  </a>
+                  <a
+                    href={background.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Resume
                     <ArrowUpRight size={16} />
                   </a>
                 </div>

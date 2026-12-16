@@ -34,6 +34,7 @@ export const defaultProfile: Profile = {
 export const background = {
   location: "Faisalabad, Pakistan",
   phone: "+92 314 7809083",
+  resumeUrl: "/Muhammad_Ahmad_CV.pdf",
   experience: [
     {
       role: "Full Stack Developer (.NET & Angular)",
@@ -62,11 +63,25 @@ export const background = {
     },
   ],
   certifications: [
-    "Introduction to AI Agents and Agentic AI — 365 DataScience",
-    "Introduction to Generative AI Studio — Simplilearn & Google",
-    "Introduction to Generative AI — Simplilearn",
-    "Introduction to AI — 365 DataScience",
-    "Startup School: Prompt to Prototype",
+    {
+      title: "Introduction to AI Agents and Agentic AI — 365 DataScience",
+      url: "https://learn.365datascience.com/c/c42756824a/",
+    },
+    {
+      title: "Introduction to Generative AI Studio — Simplilearn & Google",
+      url: "https://simpli-web.app.link/e/QvnNInAWkZb",
+    },
+    {
+      title: "Introduction to Generative AI — Simplilearn",
+      url: "https://simpli-web.app.link/e/OltZSisWkZb",
+    },
+    {
+      title: "Introduction to AI — 365 DataScience",
+      url: "https://learn.365datascience.com/c/e51b3f6dd4/",
+    },
+    {
+      title: "Startup School: Prompt to Prototype",
+    },
   ],
   languages: "English, Urdu",
 };
@@ -158,7 +173,7 @@ export const sampleProjects: Project[] = [
     description:
       "Built and deployed a responsive 3D portfolio showcasing full-stack projects.",
     stack: "Angular,Three.js,Tailwind CSS,Vercel",
-    url: "https://portfolio-angularopal.vercel.app",
+    url: "https://portfolio-angular-opal.vercel.app",
     theme: "form",
   },
 ];
