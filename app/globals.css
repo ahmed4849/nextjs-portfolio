@@ -5,7 +5,7 @@
   --bg: #080e1b;
   --surface: #111a2c;
   --text: #f4f0e7;
-  --muted: #9caac1;
+  --muted: #a8b6cc;
   --line: #26324a;
   --accent: #77e6ee;
   --peach: #ffc3a4;
@@ -32,6 +32,8 @@ body {
   color: var(--text);
   font-family: "DM Sans", sans-serif;
   font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 a {
   color: inherit;

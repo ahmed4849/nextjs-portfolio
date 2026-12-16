@@ -17,6 +17,10 @@ export type Project = {
   stack: string;
   url: string;
   theme: string;
+  image?: string;
+  repoUrl?: string;
+  status?: string;
+  highlights?: string[];
 };
 export const defaultProfile: Profile = {
   name: "Muhammad Ahmad",
@@ -27,7 +31,7 @@ export const defaultProfile: Profile = {
   github: "https://github.com/ahmed4849",
   linkedin: "https://www.linkedin.com/in/m-ahmed-4849as",
   skills:
-    "C# & .NET 8,ASP.NET Core Web API,Entity Framework Core & LINQ,Angular & TypeScript,SQL Server & MySQL,JWT & Role-Based Authorization,Clean Architecture,HTML / CSS / Bootstrap / Tailwind,Three.js,Git / Swagger / Postman,Generative AI & n8n",
+    "C# & .NET 8,ASP.NET Core Web API,Entity Framework Core & LINQ,CQRS & MediatR,Clean Architecture,JWT & Role-Based Authorization,AutoMapper,SQL Server / MySQL / SQLite,Docker,Hangfire,SonarQube,Git / GitHub / Swagger / Postman,Angular & TypeScript,JavaScript,HTML / CSS / Bootstrap / Tailwind,Three.js,Generative AI,Ollama & RAG,Agentic AI & n8n",
   available: true,
 };
 
@@ -37,16 +41,16 @@ export const background = {
   resumeUrl: "/Muhammad_Ahmad_CV.pdf",
   experience: [
     {
-      role: "Full Stack Developer (.NET & Angular)",
+      role: "Full Stack .NET Developer",
       company: "Encodal",
-      period: "1 year · 3 months internship + 9 months full-time",
+      period: "Aug 2025 – Present · 1+ Year",
       description:
-        "Developed REST APIs and responsive Angular 19 pages, implemented authentication and authorization, designed SQL Server databases, and applied Clean Architecture. Documented APIs with Swagger and collaborated using Git and GitHub.",
+        "Develop and maintain RESTful APIs with C# and ASP.NET Core using Clean Architecture and CQRS/MediatR, optimize SQL Server and MySQL databases with EF Core, implement payroll, leave, and time-tracking logic, build Angular modules and Hangfire background jobs, and develop an AI chatbot using Ollama and RAG.",
     },
     {
-      role: "Software Developer Intern",
+      role: "Software Developer (Intern)",
       company: "NTRC, Faisalabad",
-      period: "August 2025–present",
+      period: "Internship",
       description: "Software development internship.",
     },
   ],
@@ -64,6 +68,22 @@ export const background = {
   ],
   certifications: [
     {
+      title: "Docker Foundations Course — ScholarHat",
+      url: "/certificates/docker-foundations-scholarhat.pdf",
+    },
+    {
+      title: "Git and GitHub — 365 DataScience",
+      url: "/certificates/git-and-github-365datascience.pdf",
+    },
+    {
+      title: "Developing Sites for the Web — IBM SkillsBuild",
+      url: "/certificates/developing-sites-for-the-web-ibm.pdf",
+    },
+    {
+      title: "Startup School: Prompt to Prototype — Google for Startups",
+      url: "/certificates/startup-school-google.pdf",
+    },
+    {
       title: "Introduction to AI Agents and Agentic AI — 365 DataScience",
       url: "https://learn.365datascience.com/c/c42756824a/",
     },
@@ -80,7 +100,12 @@ export const background = {
       url: "https://learn.365datascience.com/c/e51b3f6dd4/",
     },
     {
-      title: "Startup School: Prompt to Prototype",
+      title: "AI for Beginners — HP LIFE",
+      url: "/certificates/ai-for-beginners-hp-life.pdf",
+    },
+    {
+      title: "Flutter Course Completion — Birdview Logic Academy",
+      url: "/certificates/flutter-birdview-logic.pdf",
     },
   ],
   languages: "English, Urdu",
@@ -89,91 +114,145 @@ export const sampleProjects: Project[] = [
   {
     id: "estore",
     title: "EStore",
-    category: "Business application · Full stack · In progress",
+    category: "Multi-channel SaaS · Full stack · Team Contribution",
     description:
-      "Working on an EStore-based business application with an ASP.NET Core backend, an Angular frontend and SQL Server persistence. Focused on reusable application layers, authenticated APIs and a foundation for business workflows.",
+      "Contributed to a completed AI-assisted SaaS hub integrating Shopify, Amazon, WooCommerce, Etsy, and QuickBooks — developing ASP.NET Core APIs, Angular modules, and SQL Server persistence.",
     stack: "C#,ASP.NET Core,Angular,EF Core,SQL Server,MediatR",
     url: "",
     theme: "form",
+    image: "/projects/estore.png",
+    status: "Team Project",
+    highlights: [
+      "Contributed to Clean Architecture & CQRS/MediatR APIs powering multi-store workflows",
+      "Built and maintained authenticated ASP.NET Core endpoints with EF Core and SQL Server",
+      "Collaborated on Angular frontend modules including supplier, storefront, and billing flows",
+    ],
   },
   {
     id: "techlogx",
     title: "TechLogX",
-    category: "HR & workforce management · In progress",
+    category: "HR & workforce management · Full stack · Company Project",
     description:
-      "Developing the backend and Angular frontend for an HR and workforce management platform, including payroll, leave, time-tracking logic, and database design.",
+      "Contributed as a Full Stack .NET Developer to an enterprise HR and workforce management platform featuring payroll, leave management, complex shift & time-tracking logic, Hangfire jobs, and an Ollama RAG AI assistant.",
     stack: ".NET 8,ASP.NET Core,EF Core,Angular,MySQL,SQL Server",
     url: "",
     theme: "orbit",
+    image: "/projects/techlogx.png",
+    status: "Company Project",
+    highlights: [
+      "Implemented payroll, leave approval, and complex shift/time-tracking business logic in .NET 8",
+      "Built reusable permission-based access control, Hangfire background jobs, and EF Core query optimizations",
+      "Developed a local LLM (Ollama) AI chatbot with Retrieval-Augmented Generation (RAG)",
+    ],
   },
   {
     id: "employee-management",
     title: "Employee Management System",
-    category: "Business application · Backend",
+    category: "Workforce & timesheets · Full stack · Personal Project",
     description:
-      "Built a backend for employees, projects, and timesheets with JWT authentication and role-based access control. Modeled employee–project relationships with a custom join entity and implemented a draft, submission, and approval/rejection timesheet workflow.",
-    stack: "ASP.NET Core,EF Core,SQL Server,JWT,Swagger",
+      "End-to-end personal full-stack platform for managing employees, projects, and timesheets with JWT authentication, role-based access control, attendance, leave workflows, and an Angular dashboard.",
+    stack: "ASP.NET Core,EF Core,Angular,SQL Server,JWT,Swagger",
     url: "",
     theme: "orbit",
+    image: "/projects/employee-management.png",
+    status: "Personal Project",
+    highlights: [
+      "JWT login, password reset, and Admin/Manager/Employee role-based authorization",
+      "Custom many-to-many Employee–Project join entity and Draft → Submitted → Approved/Rejected timesheet workflow",
+      "Angular frontend covering employees, departments, attendance, documents, and leave calendar",
+    ],
+  },
+  {
+    id: "interactive-portfolio",
+    title: "3D Interactive Portfolio",
+    category: "Interactive experience · Frontend · Personal Project",
+    description:
+      "Personal responsive 3D developer portfolio built with Angular, Three.js, and Tailwind CSS, featuring space-themed interactive animations and deployed on Vercel.",
+    stack: "Angular,Three.js,Tailwind CSS,Vercel",
+    url: "https://portfolio-angular-opal.vercel.app",
+    theme: "form",
+    image: "/projects/interactive-portfolio.png",
+    status: "Live",
+    highlights: [
+      "Custom Three.js 3D space canvas and animated tech showcase",
+      "Responsive Tailwind CSS layout optimized for production delivery on Vercel",
+    ],
   },
   {
     id: "ecommerce",
     title: "E-commerce Web Application",
-    category: "E-commerce · Web application",
+    category: "E-commerce · Full stack",
     description:
-      "Developed APIs for product catalogs, carts, orders, and order tracking with JWT authentication and role-based authorization. Designed the relational database and built responsive product and cart pages.",
+      "RESTful e-commerce platform backend with product catalogs, carts, orders, and order tracking secured with JWT auth and role-based authorization, paired with responsive product and cart pages.",
     stack: "ASP.NET Core,EF Core,SQL Server,JWT,AutoMapper,Bootstrap",
     url: "",
+    repoUrl: "https://github.com/ahmed4849/Backend-Api",
     theme: "form",
+    status: "Public Repo",
+    highlights: [
+      "JWT authentication and role-based authorization for catalog, cart, and order tracking endpoints",
+      "Relational SQL Server schema managed via EF Core Code-First migrations and AutoMapper DTOs",
+      "Responsive product listing and cart pages built with HTML, CSS, and Bootstrap",
+    ],
   },
   {
     id: "xprice",
     title: "XPrice",
     category: "Multi-store price comparison · Frontend",
     description:
-      "Built an Angular price comparison application that highlights the lowest price across stores with dynamic currency formatting. Used reusable components, dependency injection, observables, and a ProductService.",
+      "Angular 19 price comparison application that compares product prices across stores and dynamically highlights the lowest available price.",
     stack: "Angular 19,TypeScript,Observables",
     url: "",
     theme: "form",
+    status: "Frontend",
+    highlights: [
+      "Dynamic lowest-price highlighting and currency formatting across multi-store listings",
+      "Component-based architecture using Angular DI, Observables, and a reactive ProductService",
+    ],
   },
   {
     id: "bookstore-api",
     title: "BookStore API",
     category: "REST API · Backend",
     description:
-      "Built a REST API with custom filters for authorization, API-key authentication, exception handling, logging, and response wrapping. Configured Swagger/OpenAPI with API-key authentication.",
+      "Structured ASP.NET Core REST API featuring custom action filters for API-key auth, role authorization, exception handling, logging, and standardized response wrapping.",
     stack: "ASP.NET Core,EF Core,SQL Server,Swagger",
     url: "",
     theme: "orbit",
+    status: "Backend API",
+    highlights: [
+      "Custom filters: AdminOnlyFilter, ApiKeyAuthFilter, HandleExceptionFilter, LogActionFilter, WrapResultFilter",
+      "Swagger/OpenAPI configured with API-key security scheme for direct endpoint testing",
+    ],
   },
   {
     id: "ordering-system",
     title: "Ordering System APIs",
-    category: "Order management · Full stack",
+    category: "Order management · Backend",
     description:
-      "Built APIs for customers, products, orders, and order details using DTOs and AutoMapper, and integrated Angular pages with the backend.",
+      "Clean Architecture backend APIs for customer registration, product management, orders, and order details using DTOs, AutoMapper, and EF Core.",
     stack: "ASP.NET Core,EF Core,SQL Server,AutoMapper,Angular",
     url: "",
     theme: "orbit",
+    status: "Private",
+    highlights: [
+      "Relational models for customers, products, orders, and order line items with DTO mapping",
+      "Documented with Swagger/OpenAPI and integrated with Angular frontend pages",
+    ],
   },
   {
     id: "country-api",
     title: "Country API",
     category: "REST API · Backend",
     description:
-      "Implemented CRUD operations and file uploads stored in wwwroot, using DTOs and AutoMapper profiles.",
+      "ASP.NET Core CRUD service for country data with secure wwwroot document/image upload handling, DTOs, and AutoMapper profiles.",
     stack: "ASP.NET Core,EF Core,SQL Server,AutoMapper",
     url: "",
     theme: "form",
-  },
-  {
-    id: "interactive-portfolio",
-    title: "3D Interactive Portfolio",
-    category: "Interactive experience · Frontend",
-    description:
-      "Built and deployed a responsive 3D portfolio showcasing full-stack projects.",
-    stack: "Angular,Three.js,Tailwind CSS,Vercel",
-    url: "https://portfolio-angular-opal.vercel.app",
-    theme: "form",
+    status: "Backend API",
+    highlights: [
+      "CRUD endpoints with validated file uploads stored cleanly under wwwroot",
+      "Standardized API response envelope with DTOs and AutoMapper profiles",
+    ],
   },
 ];

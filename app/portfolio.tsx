@@ -24,12 +24,14 @@ import {
 import { background, type Profile, type Project } from "../lib/content";
 import { ParticleSculpture } from "../components/portfolio/particle-sculpture";
 import { ProjectGallery } from "../components/portfolio/project-gallery";
+import { ArchitectureDiagram } from "../components/portfolio/architecture-diagram";
 import { ContactForm } from "../components/portfolio/contact-form";
 import { useMotion, useReveals } from "../components/portfolio/use-motion";
 import "./portfolio.css";
 
 const NAVIGATION = [
   { id: "work", label: "Work" },
+  { id: "architecture", label: "Architecture" },
   { id: "about", label: "About" },
   { id: "journey", label: "Journey" },
 ];
@@ -116,8 +118,12 @@ export default function Portfolio({
     .filter(Boolean);
   const visibleSkills = skills.filter((skill) => {
     const frontend =
-      /angular|typescript|html|css|three|tailwind|bootstrap/i.test(skill);
-    const exploration = /\bAI\b|generative|n8n|agent/i.test(skill);
+      /angular|typescript|javascript|html|css|three|tailwind|bootstrap/i.test(
+        skill,
+      );
+    const exploration = /\bAI\b|generative|n8n|agent|ollama|\brag\b/i.test(
+      skill,
+    );
     return skillTab === "Interface"
       ? frontend
       : skillTab === "Exploration"
@@ -355,12 +361,31 @@ export default function Portfolio({
           <ProjectGallery projects={projects} paused={paused} />
         </section>
 
+        <section
+          id="architecture"
+          className="architecture-section section container"
+        >
+          <div className="section-heading">
+            <SectionHeading number="02" label="SYSTEM ARCHITECTURE">
+              How the pieces
+              <br />
+              <em>move in production.</em>
+            </SectionHeading>
+            <p className="section-aside" data-reveal>
+              Interactive blueprints from client
+              <br />
+              request to persisted state.
+            </p>
+          </div>
+          <ArchitectureDiagram paused={paused} />
+        </section>
+
         <section id="about" className="about-section section">
           <div className="container">
             <div className="about-grid">
               <div className="about-identity" data-reveal>
                 <p className="eyebrow">
-                  <span>02</span> THE PERSON BEHIND THE PIXELS
+                  <span>03</span> THE PERSON BEHIND THE PIXELS
                 </p>
                 <h2>
                   A builder’s mind.
@@ -445,7 +470,7 @@ export default function Portfolio({
 
         <section id="journey" className="journey-section section container">
           <div className="section-heading">
-            <SectionHeading number="03" label="THE JOURNEY">
+            <SectionHeading number="04" label="THE JOURNEY">
               Always building.
               <br />
               <em>Always becoming.</em>
@@ -472,10 +497,7 @@ export default function Portfolio({
                     <span>{item.period}</span>
                   </div>
                   <h3>{item.role}</h3>
-                  <p className="career-company">
-                    {item.company}
-                    <ArrowUpRight size={16} />
-                  </p>
+                  <p className="career-company">{item.company}</p>
                   <p>{item.description}</p>
                 </article>
               ))}
@@ -535,7 +557,7 @@ export default function Portfolio({
           <div className="contact-glow" aria-hidden="true" />
           <div className="container">
             <p className="eyebrow" data-reveal>
-              <span>04</span> WHAT’S NEXT?
+              <span>05</span> WHAT’S NEXT?
             </p>
             <div className="contact-grid">
               <div className="contact-copy" data-reveal>
